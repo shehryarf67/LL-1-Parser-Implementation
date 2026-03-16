@@ -1,0 +1,46 @@
+Input File: grammar2_edge_cases.txt
+============================================================
+
+Line 1: <empty>
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Expr | $ | ERROR: no rule for M[Expr, $]. Synchronize by popping Expr
+   2 | $ | $ | Accept
+Result: Rejected with 1 error(s).
+Line 1, position 1: Empty parsing table entry for Expr | expected: (, id | found: $
+
+Line 2: ( id )
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Expr | ( id ) $ | Expr -> Term ExprPrime
+   2 | $ ExprPrime Term | ( id ) $ | Term -> Factor TermPrime
+   3 | $ ExprPrime TermPrime Factor | ( id ) $ | Factor -> ( Expr )
+   4 | $ ExprPrime TermPrime ) Expr ( | ( id ) $ | Match (
+   5 | $ ExprPrime TermPrime ) Expr | id ) $ | Expr -> Term ExprPrime
+   6 | $ ExprPrime TermPrime ) ExprPrime Term | id ) $ | Term -> Factor TermPrime
+   7 | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id ) $ | Factor -> id
+   8 | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id ) $ | Match id
+   9 | $ ExprPrime TermPrime ) ExprPrime TermPrime | ) $ | TermPrime -> epsilon
+  10 | $ ExprPrime TermPrime ) ExprPrime | ) $ | ExprPrime -> epsilon
+  11 | $ ExprPrime TermPrime ) | ) $ | Match )
+  12 | $ ExprPrime TermPrime | $ | TermPrime -> epsilon
+  13 | $ ExprPrime | $ | ExprPrime -> epsilon
+  14 | $ | $ | Accept
+Result: Accepted with 0 error(s).
+
+Line 3: id *
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Expr | id * $ | Expr -> Term ExprPrime
+   2 | $ ExprPrime Term | id * $ | Term -> Factor TermPrime
+   3 | $ ExprPrime TermPrime Factor | id * $ | Factor -> id
+   4 | $ ExprPrime TermPrime id | id * $ | Match id
+   5 | $ ExprPrime TermPrime | * $ | TermPrime -> * Factor TermPrime
+   6 | $ ExprPrime TermPrime Factor * | * $ | Match *
+   7 | $ ExprPrime TermPrime Factor | $ | ERROR: no rule for M[Factor, $]. Synchronize by popping Factor
+   8 | $ ExprPrime TermPrime | $ | TermPrime -> epsilon
+   9 | $ ExprPrime | $ | ExprPrime -> epsilon
+  10 | $ | $ | Accept
+Result: Rejected with 1 error(s).
+Line 3, position 3: Empty parsing table entry for Factor | expected: (, id | found: $
+

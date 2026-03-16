@@ -1,0 +1,15 @@
+FIRST Sets
+==========
+FIRST(Expr) = { (, id }
+FIRST(ExprPrime) = { +, epsilon }
+FIRST(Term) = { (, id }
+FIRST(TermPrime) = { *, epsilon }
+FIRST(Factor) = { (, id }
+
+FOLLOW Sets
+===========
+FOLLOW(Expr) = { $, ) }
+FOLLOW(ExprPrime) = { $, ) }
+FOLLOW(Term) = { $, ), + }
+FOLLOW(TermPrime) = { $, ), + }
+FOLLOW(Factor) = { $, ), *, + }

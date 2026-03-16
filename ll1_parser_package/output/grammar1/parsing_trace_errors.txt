@@ -1,0 +1,39 @@
+Input File: grammar1_errors.txt
+============================================================
+
+Line 1: a
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Start | a $ | Start -> First Second
+   2 | $ Second First | a $ | First -> a
+   3 | $ Second a | a $ | Match a
+   4 | $ Second | $ | ERROR: no rule for M[Second, $]. Synchronize by popping Second
+   5 | $ | $ | Accept
+Result: Rejected with 1 error(s).
+Line 1, position 2: Empty parsing table entry for Second | expected: b | found: $
+
+Line 2: a a b
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Start | a a b $ | Start -> First Second
+   2 | $ Second First | a a b $ | First -> a
+   3 | $ Second a | a a b $ | Match a
+   4 | $ Second | a b $ | ERROR: unexpected token a. Skip input token for panic-mode recovery
+   5 | $ Second | b $ | Second -> b
+   6 | $ b | b $ | Match b
+   7 | $ | $ | Accept
+Result: Rejected with 1 error(s).
+Line 2, position 2: Empty parsing table entry for Second | expected: b | found: a
+
+Line 3: c b
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Start | c b $ | ERROR: unexpected token c. Skip input token for panic-mode recovery
+   2 | $ Start | b $ | Start -> First Second
+   3 | $ Second First | b $ | First -> epsilon
+   4 | $ Second | b $ | Second -> b
+   5 | $ b | b $ | Match b
+   6 | $ | $ | Accept
+Result: Rejected with 1 error(s).
+Line 3, position 1: Empty parsing table entry for Start | expected: a, b | found: c
+

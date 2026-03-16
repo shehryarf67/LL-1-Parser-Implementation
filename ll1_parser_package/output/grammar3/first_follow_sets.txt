@@ -1,0 +1,11 @@
+FIRST Sets
+==========
+FIRST(Stmt) = { a, if }
+FIRST(StmtPrime) = { else, epsilon }
+FIRST(Cond) = { b }
+
+FOLLOW Sets
+===========
+FOLLOW(Stmt) = { $, else }
+FOLLOW(StmtPrime) = { $, else }
+FOLLOW(Cond) = { then }

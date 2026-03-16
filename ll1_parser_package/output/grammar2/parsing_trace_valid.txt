@@ -1,0 +1,88 @@
+Input File: grammar2_valid.txt
+============================================================
+
+Line 1: id + id * id
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Expr | id + id * id $ | Expr -> Term ExprPrime
+   2 | $ ExprPrime Term | id + id * id $ | Term -> Factor TermPrime
+   3 | $ ExprPrime TermPrime Factor | id + id * id $ | Factor -> id
+   4 | $ ExprPrime TermPrime id | id + id * id $ | Match id
+   5 | $ ExprPrime TermPrime | + id * id $ | TermPrime -> epsilon
+   6 | $ ExprPrime | + id * id $ | ExprPrime -> + Term ExprPrime
+   7 | $ ExprPrime Term + | + id * id $ | Match +
+   8 | $ ExprPrime Term | id * id $ | Term -> Factor TermPrime
+   9 | $ ExprPrime TermPrime Factor | id * id $ | Factor -> id
+  10 | $ ExprPrime TermPrime id | id * id $ | Match id
+  11 | $ ExprPrime TermPrime | * id $ | TermPrime -> * Factor TermPrime
+  12 | $ ExprPrime TermPrime Factor * | * id $ | Match *
+  13 | $ ExprPrime TermPrime Factor | id $ | Factor -> id
+  14 | $ ExprPrime TermPrime id | id $ | Match id
+  15 | $ ExprPrime TermPrime | $ | TermPrime -> epsilon
+  16 | $ ExprPrime | $ | ExprPrime -> epsilon
+  17 | $ | $ | Accept
+Result: Accepted with 0 error(s).
+
+Line 2: ( id + id ) * id
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Expr | ( id + id ) * id $ | Expr -> Term ExprPrime
+   2 | $ ExprPrime Term | ( id + id ) * id $ | Term -> Factor TermPrime
+   3 | $ ExprPrime TermPrime Factor | ( id + id ) * id $ | Factor -> ( Expr )
+   4 | $ ExprPrime TermPrime ) Expr ( | ( id + id ) * id $ | Match (
+   5 | $ ExprPrime TermPrime ) Expr | id + id ) * id $ | Expr -> Term ExprPrime
+   6 | $ ExprPrime TermPrime ) ExprPrime Term | id + id ) * id $ | Term -> Factor TermPrime
+   7 | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id + id ) * id $ | Factor -> id
+   8 | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id + id ) * id $ | Match id
+   9 | $ ExprPrime TermPrime ) ExprPrime TermPrime | + id ) * id $ | TermPrime -> epsilon
+  10 | $ ExprPrime TermPrime ) ExprPrime | + id ) * id $ | ExprPrime -> + Term ExprPrime
+  11 | $ ExprPrime TermPrime ) ExprPrime Term + | + id ) * id $ | Match +
+  12 | $ ExprPrime TermPrime ) ExprPrime Term | id ) * id $ | Term -> Factor TermPrime
+  13 | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id ) * id $ | Factor -> id
+  14 | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id ) * id $ | Match id
+  15 | $ ExprPrime TermPrime ) ExprPrime TermPrime | ) * id $ | TermPrime -> epsilon
+  16 | $ ExprPrime TermPrime ) ExprPrime | ) * id $ | ExprPrime -> epsilon
+  17 | $ ExprPrime TermPrime ) | ) * id $ | Match )
+  18 | $ ExprPrime TermPrime | * id $ | TermPrime -> * Factor TermPrime
+  19 | $ ExprPrime TermPrime Factor * | * id $ | Match *
+  20 | $ ExprPrime TermPrime Factor | id $ | Factor -> id
+  21 | $ ExprPrime TermPrime id | id $ | Match id
+  22 | $ ExprPrime TermPrime | $ | TermPrime -> epsilon
+  23 | $ ExprPrime | $ | ExprPrime -> epsilon
+  24 | $ | $ | Accept
+Result: Accepted with 0 error(s).
+
+Line 3: id * id + id
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Expr | id * id + id $ | Expr -> Term ExprPrime
+   2 | $ ExprPrime Term | id * id + id $ | Term -> Factor TermPrime
+   3 | $ ExprPrime TermPrime Factor | id * id + id $ | Factor -> id
+   4 | $ ExprPrime TermPrime id | id * id + id $ | Match id
+   5 | $ ExprPrime TermPrime | * id + id $ | TermPrime -> * Factor TermPrime
+   6 | $ ExprPrime TermPrime Factor * | * id + id $ | Match *
+   7 | $ ExprPrime TermPrime Factor | id + id $ | Factor -> id
+   8 | $ ExprPrime TermPrime id | id + id $ | Match id
+   9 | $ ExprPrime TermPrime | + id $ | TermPrime -> epsilon
+  10 | $ ExprPrime | + id $ | ExprPrime -> + Term ExprPrime
+  11 | $ ExprPrime Term + | + id $ | Match +
+  12 | $ ExprPrime Term | id $ | Term -> Factor TermPrime
+  13 | $ ExprPrime TermPrime Factor | id $ | Factor -> id
+  14 | $ ExprPrime TermPrime id | id $ | Match id
+  15 | $ ExprPrime TermPrime | $ | TermPrime -> epsilon
+  16 | $ ExprPrime | $ | ExprPrime -> epsilon
+  17 | $ | $ | Accept
+Result: Accepted with 0 error(s).
+
+Line 4: id
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Expr | id $ | Expr -> Term ExprPrime
+   2 | $ ExprPrime Term | id $ | Term -> Factor TermPrime
+   3 | $ ExprPrime TermPrime Factor | id $ | Factor -> id
+   4 | $ ExprPrime TermPrime id | id $ | Match id
+   5 | $ ExprPrime TermPrime | $ | TermPrime -> epsilon
+   6 | $ ExprPrime | $ | ExprPrime -> epsilon
+   7 | $ | $ | Accept
+Result: Accepted with 0 error(s).
+

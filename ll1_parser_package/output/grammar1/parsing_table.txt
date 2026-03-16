@@ -1,0 +1,9 @@
+LL(1) Parsing Table
+===================
+Status: Grammar is LL(1)
+
+NonTerminal       a                     b                     $                     
+------------------------------------------------------------------------------------
+Start             Start -> First Second Start -> First Second -                     
+First             First -> a            First -> epsilon      -                     
+Second            -                     Second -> b           -                     

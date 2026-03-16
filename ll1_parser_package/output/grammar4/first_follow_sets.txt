@@ -1,0 +1,11 @@
+FIRST Sets
+==========
+FIRST(Start) = { a, b, c }
+FIRST(Alpha) = { a, b, c, epsilon }
+FIRST(AlphaPrime) = { a, c, epsilon }
+
+FOLLOW Sets
+===========
+FOLLOW(Start) = { $ }
+FOLLOW(Alpha) = { a }
+FOLLOW(AlphaPrime) = { a }

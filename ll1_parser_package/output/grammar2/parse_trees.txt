@@ -1,0 +1,106 @@
+Input File: grammar2_valid.txt | Line 1
+Input: id + id * id
+Expr
+  Term
+    Factor
+      id
+    TermPrime
+      epsilon
+  ExprPrime
+    +
+    Term
+      Factor
+        id
+      TermPrime
+        *
+        Factor
+          id
+        TermPrime
+          epsilon
+    ExprPrime
+      epsilon
+
+Input File: grammar2_valid.txt | Line 2
+Input: ( id + id ) * id
+Expr
+  Term
+    Factor
+      (
+      Expr
+        Term
+          Factor
+            id
+          TermPrime
+            epsilon
+        ExprPrime
+          +
+          Term
+            Factor
+              id
+            TermPrime
+              epsilon
+          ExprPrime
+            epsilon
+      )
+    TermPrime
+      *
+      Factor
+        id
+      TermPrime
+        epsilon
+  ExprPrime
+    epsilon
+
+Input File: grammar2_valid.txt | Line 3
+Input: id * id + id
+Expr
+  Term
+    Factor
+      id
+    TermPrime
+      *
+      Factor
+        id
+      TermPrime
+        epsilon
+  ExprPrime
+    +
+    Term
+      Factor
+        id
+      TermPrime
+        epsilon
+    ExprPrime
+      epsilon
+
+Input File: grammar2_valid.txt | Line 4
+Input: id
+Expr
+  Term
+    Factor
+      id
+    TermPrime
+      epsilon
+  ExprPrime
+    epsilon
+
+Input File: grammar2_edge_cases.txt | Line 2
+Input: ( id )
+Expr
+  Term
+    Factor
+      (
+      Expr
+        Term
+          Factor
+            id
+          TermPrime
+            epsilon
+        ExprPrime
+          epsilon
+      )
+    TermPrime
+      epsilon
+  ExprPrime
+    epsilon
+

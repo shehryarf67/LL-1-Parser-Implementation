@@ -1,0 +1,39 @@
+Original Grammar
+================
+Start -> Alpha a | b
+Alpha -> Alpha c | Start d | epsilon
+
+Transformed Grammar
+===================
+Start -> Alpha a | b
+Alpha -> b d AlphaPrime | AlphaPrime
+AlphaPrime -> c AlphaPrime | a d AlphaPrime | epsilon
+
+FIRST Sets
+==========
+FIRST(Start) = { a, b, c }
+FIRST(Alpha) = { a, b, c, epsilon }
+FIRST(AlphaPrime) = { a, c, epsilon }
+
+FOLLOW Sets
+===========
+FOLLOW(Start) = { $ }
+FOLLOW(Alpha) = { a }
+FOLLOW(AlphaPrime) = { a }
+
+
+LL(1) Parsing Table
+===================
+Status: Grammar is NOT LL(1)
+
+Conflicts
+---------
+Conflict at M[Start, b]: Alpha a vs b
+Conflict at M[AlphaPrime, a]: a d AlphaPrime vs epsilon
+
+NonTerminal       a                     b                     c                     d                     $                     
+--------------------------------------------------------------------------------------------------------------------------------
+Start             Start -> Alpha a      Start -> Alpha a      Start -> Alpha a      -                     -                     
+Alpha             Alpha -> AlphaPrime   Alpha -> b d Alpha... Alpha -> AlphaPrime   -                     -                     
+AlphaPrime        AlphaPrime -> a d ... -                     AlphaPrime -> c Al... -                     -                     
+

@@ -1,0 +1,43 @@
+Original Grammar
+================
+Expr -> Expr + Term | Term
+Term -> Term * Factor | Factor
+Factor -> ( Expr ) | id
+
+Transformed Grammar
+===================
+Expr -> Term ExprPrime
+ExprPrime -> + Term ExprPrime | epsilon
+Term -> Factor TermPrime
+TermPrime -> * Factor TermPrime | epsilon
+Factor -> ( Expr ) | id
+
+FIRST Sets
+==========
+FIRST(Expr) = { (, id }
+FIRST(ExprPrime) = { +, epsilon }
+FIRST(Term) = { (, id }
+FIRST(TermPrime) = { *, epsilon }
+FIRST(Factor) = { (, id }
+
+FOLLOW Sets
+===========
+FOLLOW(Expr) = { $, ) }
+FOLLOW(ExprPrime) = { $, ) }
+FOLLOW(Term) = { $, ), + }
+FOLLOW(TermPrime) = { $, ), + }
+FOLLOW(Factor) = { $, ), *, + }
+
+
+LL(1) Parsing Table
+===================
+Status: Grammar is LL(1)
+
+NonTerminal       (                     )                     *                     +                     id                    $                     
+------------------------------------------------------------------------------------------------------------------------------------------------------
+Expr              Expr -> Term ExprP... -                     -                     -                     Expr -> Term ExprP... -                     
+ExprPrime         -                     ExprPrime -> epsilon  -                     ExprPrime -> + Ter... -                     ExprPrime -> epsilon  
+Term              Term -> Factor Ter... -                     -                     -                     Term -> Factor Ter... -                     
+TermPrime         -                     TermPrime -> epsilon  TermPrime -> * Fac... TermPrime -> epsilon  -                     TermPrime -> epsilon  
+Factor            Factor -> ( Expr )    -                     -                     -                     Factor -> id          -                     
+

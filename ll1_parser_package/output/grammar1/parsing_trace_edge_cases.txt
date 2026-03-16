@@ -1,0 +1,22 @@
+Input File: grammar1_edge_cases.txt
+============================================================
+
+Line 1: <empty>
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Start | $ | ERROR: no rule for M[Start, $]. Synchronize by popping Start
+   2 | $ | $ | Accept
+Result: Rejected with 1 error(s).
+Line 1, position 1: Empty parsing table entry for Start | expected: a, b | found: $
+
+Line 2: b b
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Start | b b $ | Start -> First Second
+   2 | $ Second First | b b $ | First -> epsilon
+   3 | $ Second | b b $ | Second -> b
+   4 | $ b | b b $ | Match b
+   5 | $ | b $ | ERROR: expected $, found b. Pop $ from stack for recovery
+Result: Rejected with 1 error(s).
+Line 2, position 2: Missing or mismatched terminal | expected: $ | found: b
+

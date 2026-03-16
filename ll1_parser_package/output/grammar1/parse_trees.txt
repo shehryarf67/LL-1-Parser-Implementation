@@ -1,0 +1,16 @@
+Input File: grammar1_valid.txt | Line 1
+Input: a b
+Start
+  First
+    a
+  Second
+    b
+
+Input File: grammar1_valid.txt | Line 2
+Input: b
+Start
+  First
+    epsilon
+  Second
+    b
+

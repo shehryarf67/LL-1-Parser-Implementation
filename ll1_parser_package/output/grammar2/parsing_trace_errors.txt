@@ -1,0 +1,77 @@
+Input File: grammar2_errors.txt
+============================================================
+
+Line 1: id + * id
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Expr | id + * id $ | Expr -> Term ExprPrime
+   2 | $ ExprPrime Term | id + * id $ | Term -> Factor TermPrime
+   3 | $ ExprPrime TermPrime Factor | id + * id $ | Factor -> id
+   4 | $ ExprPrime TermPrime id | id + * id $ | Match id
+   5 | $ ExprPrime TermPrime | + * id $ | TermPrime -> epsilon
+   6 | $ ExprPrime | + * id $ | ExprPrime -> + Term ExprPrime
+   7 | $ ExprPrime Term + | + * id $ | Match +
+   8 | $ ExprPrime Term | * id $ | ERROR: unexpected token *. Skip input token for panic-mode recovery
+   9 | $ ExprPrime Term | id $ | Term -> Factor TermPrime
+  10 | $ ExprPrime TermPrime Factor | id $ | Factor -> id
+  11 | $ ExprPrime TermPrime id | id $ | Match id
+  12 | $ ExprPrime TermPrime | $ | TermPrime -> epsilon
+  13 | $ ExprPrime | $ | ExprPrime -> epsilon
+  14 | $ | $ | Accept
+Result: Rejected with 1 error(s).
+Line 1, position 3: Empty parsing table entry for Term | expected: (, id | found: *
+
+Line 2: ( id + id
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Expr | ( id + id $ | Expr -> Term ExprPrime
+   2 | $ ExprPrime Term | ( id + id $ | Term -> Factor TermPrime
+   3 | $ ExprPrime TermPrime Factor | ( id + id $ | Factor -> ( Expr )
+   4 | $ ExprPrime TermPrime ) Expr ( | ( id + id $ | Match (
+   5 | $ ExprPrime TermPrime ) Expr | id + id $ | Expr -> Term ExprPrime
+   6 | $ ExprPrime TermPrime ) ExprPrime Term | id + id $ | Term -> Factor TermPrime
+   7 | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id + id $ | Factor -> id
+   8 | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id + id $ | Match id
+   9 | $ ExprPrime TermPrime ) ExprPrime TermPrime | + id $ | TermPrime -> epsilon
+  10 | $ ExprPrime TermPrime ) ExprPrime | + id $ | ExprPrime -> + Term ExprPrime
+  11 | $ ExprPrime TermPrime ) ExprPrime Term + | + id $ | Match +
+  12 | $ ExprPrime TermPrime ) ExprPrime Term | id $ | Term -> Factor TermPrime
+  13 | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id $ | Factor -> id
+  14 | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id $ | Match id
+  15 | $ ExprPrime TermPrime ) ExprPrime TermPrime | $ | TermPrime -> epsilon
+  16 | $ ExprPrime TermPrime ) ExprPrime | $ | ExprPrime -> epsilon
+  17 | $ ExprPrime TermPrime ) | $ | ERROR: expected ), found $. Pop ) from stack for recovery
+  18 | $ ExprPrime TermPrime | $ | TermPrime -> epsilon
+  19 | $ ExprPrime | $ | ExprPrime -> epsilon
+  20 | $ | $ | Accept
+Result: Rejected with 1 error(s).
+Line 2, position 5: Missing or mismatched terminal | expected: ) | found: $
+
+Line 3: id id
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Expr | id id $ | Expr -> Term ExprPrime
+   2 | $ ExprPrime Term | id id $ | Term -> Factor TermPrime
+   3 | $ ExprPrime TermPrime Factor | id id $ | Factor -> id
+   4 | $ ExprPrime TermPrime id | id id $ | Match id
+   5 | $ ExprPrime TermPrime | id $ | ERROR: unexpected token id. Skip input token for panic-mode recovery
+   6 | $ ExprPrime TermPrime | $ | TermPrime -> epsilon
+   7 | $ ExprPrime | $ | ExprPrime -> epsilon
+   8 | $ | $ | Accept
+Result: Rejected with 1 error(s).
+Line 3, position 2: Empty parsing table entry for TermPrime | expected: $, ), *, + | found: id
+
+Line 4: + id
+Step | Stack | Input | Action
+------------------------------------------------------------
+   1 | $ Expr | + id $ | ERROR: unexpected token +. Skip input token for panic-mode recovery
+   2 | $ Expr | id $ | Expr -> Term ExprPrime
+   3 | $ ExprPrime Term | id $ | Term -> Factor TermPrime
+   4 | $ ExprPrime TermPrime Factor | id $ | Factor -> id
+   5 | $ ExprPrime TermPrime id | id $ | Match id
+   6 | $ ExprPrime TermPrime | $ | TermPrime -> epsilon
+   7 | $ ExprPrime | $ | ExprPrime -> epsilon
+   8 | $ | $ | Accept
+Result: Rejected with 1 error(s).
+Line 4, position 1: Empty parsing table entry for Expr | expected: (, id | found: +
+
